@@ -1,0 +1,34 @@
+<h2>Product Form</h2>
+
+<input type="text" [(ngModel)]="product.name" placeholder="Name">
+<input type="text" [(ngModel)]="product.desc" placeholder="Description">
+<input type="number" [(ngModel)]="product.price" placeholder="Price">
+
+<button (click)="saveProduct()">Save</button>
+<button (click)="updateProduct()">Update</button>
+
+<hr>
+
+<h2>Product List</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Price</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of products">
+    <td>{{p.id}}</td>
+    <td>{{p.name}}</td>
+    <td>{{p.desc}}</td>
+    <td>{{p.price}}</td>
+    <td>
+      <button (click)="editProduct(p)">Edit</button>
+      <button (click)="deleteProduct(p.id!)">Delete</button>
+    </td>
+  </tr>
+</table>
+
